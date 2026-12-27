@@ -31,6 +31,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          go mod download golang.org/x/sys
           go vet ./...
 
   tests:
@@ -45,4 +46,5 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          go mod download golang.org/x/sys
           go test -count=1 ./...
